@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/style.css" />
+  <script type="module" src="./src/main.js"></script>
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="header-container">
+      <h2 class="logo">The Blog Log</h2>
+      <nav>
+        <a href="#">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Background grain texture -->
+  <div class="bg-noise" aria-hidden="true"></div>
+
+  <div class="layout">
+
+    <!-- Sidebar / Header -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-icon">✦</span>
+        <h1 class="brand-title">The<br/>Blog<br/>Log</h1>
+      </div>
+      <p class="brand-tagline">Your personal writing archive. Add, read, and curate.</p>
+
+      <form id="blog-form" novalidate>
+        <div class="field">
+          <label for="title">Post Title</label>
+          <input
+            type="text"
+            id="title"
+            placeholder="Give it a headline…"
+            autocomplete="off"
+            required
+          />
+        </div>
+        <div class="field">
+          <label for="body">Body</label>
+          <textarea
+            id="body"
+            placeholder="What's on your mind?"
+            rows="5"
+            required
+          ></textarea>
+        </div>
+        <button type="submit" id="submit-btn">
+          <span class="btn-label">Publish Post</span>
+          <span class="btn-icon">→</span>
+        </button>
+        <p class="form-error" id="form-error" hidden></p>
+      </form>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="feed">
+      <header class="feed-header">
+        <div class="feed-meta">
+          <span class="feed-label">Latest Posts</span>
+          <span class="post-count" id="post-count">0 entries</span>
+        </div>
+        <div class="feed-divider"></div>
+      </header>
+
+      <ul id="blog-list" class="blog-list" aria-live="polite" aria-label="Blog posts"></ul>
+
+      <div class="empty-state" id="empty-state">
+        <div class="empty-icon">✦</div>
+        <p>No posts yet.<br/>Add your first entry.</p>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <p>&copy; 2026 The Blog Log. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>
