@@ -5,7 +5,7 @@
  * Handles form submission, deletion, and initial render.
  */
 
-import { addBlog, deleteBlog, createBlog } from './js/data.js';
+import { addBlog, deleteBlog, createBlog, updateBlog } from './js/data.js';
 import {
   renderBlogList,
   animateRemoveCard,
@@ -69,6 +69,19 @@ bindDeleteEvents(blogList, (id) => {
   });
 
   showToast('Post removed.', 'error');
+});
+
+// ─── Edit Blog Posts In-Place ─────────────────────────────────
+blogList.addEventListener('input', e => {
+  const card = e.target.closest('.blog-card');
+  if (!card) return;
+  
+  const id = Number(card.dataset.id);
+  if (e.target.classList.contains('card-title')) {
+    updateBlog(id, e.target.textContent, undefined);
+  } else if (e.target.classList.contains('card-body')) {
+    updateBlog(id, undefined, e.target.textContent);
+  }
 });
 
 // ─── Initial Render ───────────────────────────────────────────

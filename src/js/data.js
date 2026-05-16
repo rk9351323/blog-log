@@ -1,10 +1,28 @@
 /**
- * data.js — Blog data store (module-scoped, in-memory)
- * Manages the blog post collection: add, get, delete.
+ * data.js — Blog data store (persisted in localStorage)
+ * Manages the blog post collection: add, get, delete, update.
  */
+
+const STORAGE_KEY = 'blog_manager_posts';
 
 /** @type {Array<{id: number, title: string, body: string, createdAt: Date}>} */
 let blogs = [];
+
+const storedData = localStorage.getItem(STORAGE_KEY);
+if (storedData) {
+  try {
+    blogs = JSON.parse(storedData).map(blog => ({
+      ...blog,
+      createdAt: new Date(blog.createdAt) // Hydrate Date object
+    }));
+  } catch (e) {
+    console.error("Failed to parse blogs from local storage", e);
+  }
+}
+
+function saveToStorage() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(blogs));
+}
 
 /**
  * Returns a shallow copy of the current blog list.
@@ -28,6 +46,7 @@ export function getBlogCount() {
  */
 export function addBlog(blog) {
   blogs.unshift(blog); // newest first
+  saveToStorage();
 }
 
 /**
@@ -38,7 +57,26 @@ export function addBlog(blog) {
 export function deleteBlog(id) {
   const before = blogs.length;
   blogs = blogs.filter(blog => blog.id !== id);
-  return blogs.length < before;
+  if (blogs.length < before) {
+    saveToStorage();
+    return true;
+  }
+  return false;
+}
+
+/**
+ * Updates an existing blog post.
+ * @param {number} id 
+ * @param {string} [title] 
+ * @param {string} [body] 
+ */
+export function updateBlog(id, title, body) {
+  const blog = blogs.find(b => b.id === id);
+  if (blog) {
+    if (title !== undefined) blog.title = title.trim();
+    if (body !== undefined) blog.body = body.trim();
+    saveToStorage();
+  }
 }
 
 /**

@@ -32,7 +32,7 @@ function createBlogCard(blog) {
 
   li.innerHTML = `
     <div class="card-header">
-      <h2 class="card-title">${escapeHtml(blog.title)}</h2>
+      <h2 class="card-title" contenteditable="true">${escapeHtml(blog.title)}</h2>
       <button
         class="delete-btn"
         data-id="${blog.id}"
@@ -40,7 +40,7 @@ function createBlogCard(blog) {
         title="Delete"
       >✕</button>
     </div>
-    <p class="card-body">${escapeHtml(blog.body)}</p>
+    <p class="card-body" contenteditable="true">${escapeHtml(blog.body)}</p>
     <div class="card-footer">
       <span class="card-date">${formatDate(blog.createdAt)}</span>
     </div>
